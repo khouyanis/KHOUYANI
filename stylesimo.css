@@ -1,0 +1,186 @@
+/* ====== إعدادات عامة ====== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 25px;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+}
+
+/* ====== العناوين ====== */
+h1 {
+    font: normal small-caps bold 2.2em 'Franklin Gothic Medium','Arial Narrow', Arial, sans-serif;
+    color: black;
+    background-color: rgba(55, 203, 203, 0.532);
+    box-shadow: 20px 10px 20px rgba(174, 0, 255, 0.778);
+    border-bottom: 5px dotted black;
+    margin-bottom: 50px;
+    display: block;
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Courier New', Courier, monospace;
+    color: white;
+    background-color: rgba(201, 55, 203, 0.633);
+    box-shadow: 20px 10px 20px rgba(255, 128, 0, 0.778);
+    border-bottom: 5px dotted black;
+    margin: 25px auto;
+    padding: 8px 12px;
+    max-width: 600px;      /* كانت width ثابتة، درناها max-width باش متقطعش فالموبايل */
+}
+
+h3 {
+    font-family: cursive;
+    color: #000;
+    background-color: rgba(218, 12, 149, 0.647);
+    box-shadow: 20px 10px 20px rgba(34, 0, 255, 0.778);
+    border-bottom: 5px dotted black;
+    margin: 20px 0;
+    padding: 6px 10px;
+    display: inline-block;
+}
+
+/* ====== صندوق الكود .A ====== */
+.A {
+    background-color: powderblue;
+    padding: 15px;
+    margin: 40px auto;
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+    direction: ltr;          /* الكود يبقى LTR */
+    text-align: left;
+    white-space: pre-line;
+    line-height: 1.6;
+    font-size: 1.1em;
+    border-right: 5px solid gold;
+    border-left: 5px solid gold;
+    border-bottom: 5px solid blue;
+    border-top: 5px solid blue;
+    max-width: 100%;         /* باش ما يخرجش فالتلفون */
+}
+
+/* نضمن أن كل عنصر داخل A يظهر في سطر مستقل */
+.A * {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* ====== الجداول ====== */
+table {
+    width: 85%;
+    margin: 30px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    border: 2px solid #3b7ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background: #3b7ddd;
+    color: white;
+    padding: 14px 12px;
+    font-size: 18px;
+    border-bottom: 3px solid #2e5fad;
+    text-align: center;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #d0d0d0;
+    border-left: 1px solid #d0d0d0;
+    font-size: 17px;
+    background: #ffffff;
+}
+
+td:first-child,
+th:first-child {
+    border-right: 1px solid #d0d0d0;
+}
+
+tr:hover td {
+    background: #eef5ff;
+    transition: 0.2s;
+}
+
+/* ====== الفقرات / الشرح (div العادي) ====== */
+div::first-letter {
+    color: crimson;
+}
+
+/* هذا كان هو المشكل الكبير: direction: ltr مع نص عربي + font-size:2em */
+/* عدلناه باش يكون مناسب للنص العربي */
+div {
+    font-size: 1.3em;
+    border: 5px solid rgba(0, 0, 0, 0.15);
+    margin: 15px 0 25px;
+    background: rgba(217, 255, 47, 0.15);
+    padding: 15px;
+    border-radius: 6px;
+    direction: rtl;     /* RTL للنص العربي */
+    text-align: right;
+    white-space: pre-line;
+    line-height: 1.7;
+}
+
+/* نخلي div اللي هو .A (الكود) مايتأثرش بهاد القواعد */
+.A {
+    direction: ltr;
+    text-align: left;
+    background-color: powderblue;
+    border-color: gold blue blue gold;
+}
+
+/* العنوان الأخير */
+#final {
+    text-align: center;
+    margin-top: 50px;
+}
+/* ====== موبايل / شاشة صغيرة ====== */
+@media (max-width: 768px) {
+
+    body {
+        margin: 10px;
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.6em;
+        box-shadow: 10px 5px 15px rgba(174,0,255,0.5);
+    }
+
+    h2 {
+        font-size: 1.1em;
+        max-width: 100%;
+    }
+
+    h3 {
+        font-size: 1em;
+    }
+
+    div {
+        font-size: 1.05em;
+        border-width: 3px;
+        padding: 10px;
+    }
+
+    .A {
+        font-size: 0.95em;
+        padding: 10px;
+        margin: 25px 0;
+    }
+
+    table {
+        width: 100%;
+        font-size: 0.9em;
+    }
+
+    td, th {
+        padding: 10px 8px;
+    }
+}

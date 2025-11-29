@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/stylesimo.css" />
+  </head>
+
+  <body>
+    <h1>CHAPITRE 1 — شرح كامل واحترافي 100%</h1>
+    <h2>🔵 1) محاذاة النص (Text Alignment)</h2>
+    <h3>💠 (1) text-align — بالعربية الفصحى</h3>
+    <div>خاصية text-align تتحكم في المحاذاة الأفقية للنص داخل العنصر.</div>
+    <div>الخصائص المتاحة:</div>
+    <table>
+      <tr>
+        <th>القيمة</th>
+        <th>الشرح</th>
+      </tr>
+
+      <tr>
+        <td>left</td>
+        <td>محاذاة النص إلى اليسار</td>
+      </tr>
+
+      <tr>
+        <td>right</td>
+        <td>محاذاة النص إلى اليمين</td>
+      </tr>
+
+      <tr>
+        <td>center</td>
+        <td>وسط العنصر</td>
+      </tr>
+      <tr>
+        <td>justify</td>
+        <td>توزيع النص بالتساوي بين الهامشين</td>
+      </tr>
+    </table>
+    <div>🔹 القيمة الافتراضية</div>
+    <div>
+      للغات LTR مثل الفرنسية والإنجليزية → left للغات RTL مثل العربية → right
+    </div>
+    <div>
+      🔹 ملاحظة تقنية مهمة جداً: text-align لا تحرك العنصر نفسه، بل تحرك المحتوى
+      داخل العنصر فقط.
+    </div>
+    <div class="A">
+      h1 { text-align: center; } h2 { text-align: left; } h3 { text-align:
+      right; }
+    </div>
+    <div class="A">
+      div { text-align: justify; } >يتمدد كل سطر ليصبح بنفس عرض السطر، مثل
+      الجرائد والكتب.
+    </div>
+    <h2>🔵 2 اتجاه النص (Text Direction)</h2>
+    <h3>💠 بالعربية الفصحى</h3>
+    <div>
+      تُستخدم الخاصيتان: direction unicode-bidi للتحكم في اتجاه تدفق النص.
+    </div>
+    <div class="A">p { direction: rtl; unicode-bidi: bidi-override; }</div>
+    <div>
+      ✔ direction: rtl يجعل اتجاه الكتابة من اليمين إلى اليسار. ✔ unicode-bidi:
+      bidi-override يجبر المتصفح على احترام الاتجاه الجديد، حتى لو كان النص
+      يحتوي على كلمات إنجليزية. 🔸 بدون unicode-bidi يحدث أحياناً خلط في الكلمات
+      المختلطة بين العربية والإنجليزية.
+    </div>
+    <h2>🔵 3) المحاذاة العمودية (Vertical Align)</h2>
+    <h3>💠 بالعربية الفصحى</h3>
+    <div>
+      خاصية vertical-align لا تحرك العنصر داخل الصفحة، بل تتحكم في مكانه العمودي
+      مقارنةً بالنص الموجود معه في نفس السطر. تُستخدم مع العناصر: inline
+      inline-block images
+    </div>
+    <div class="A">
+      img.a { vertical-align: baseline; } /* خط الأساس */ img.b {
+      vertical-align: text-top; } /* أعلى النص */ img.c { vertical-align:
+      text-bottom; } /* أسفل النص */ img.d { vertical-align: sub; } /* منخفض مثل
+      H₂O */ img.e { vertical-align: super; } /* مرتفع مثل x² */
+    </div>
+    <h4>شرح مفصل:</h4>
+    <table>
+      <tr>
+        <th>القيمة</th>
+        <th>ماذا تفعل؟</th>
+      </tr>
+
+      <tr>
+        <td>baseline</td>
+        <td>يضع العنصر على الخط الذي تستند عليه الحروف</td>
+      </tr>
+
+      <tr>
+        <td>text-top</td>
+        <td>يرفعه إلى أعلى السطر</td>
+      </tr>
+
+      <tr>
+        <td>text-bottom</td>
+        <td>ينزله إلى أسفل السطر</td>
+      </tr>
+
+      <tr>
+        <td>sub</td>
+        <td>ينزل العنصر قليلاً (للصيغة الكيميائية)</td>
+      </tr>
+
+      <tr>
+        <td>super</td>
+        <td>يرفعه قليلاً (للأسس الرياضية)</td>
+      </tr>
+    </table>
+    <h2>🔵 4) الخطوط (Fonts)</h2>
+    <h3>📌 A) حجم النص – font-size</h3>
+    <div>💠 بالعربية الفصحى</div>
+    <div>
+      يمكن تحديد حجم النص بأربع طرق: 1) وحدات ثابتة px mm cm 2) قيم جاهزة
+      xx-small x-small small medium large x-large 3) وحدة em 1em = الحجم العادي
+      2em = ضعف الحجم تعتمد على حجم الخط في العنصر الأب 4) وحدة % 100% = حجم
+      عادي 150% = أكبر بـ 50%
+    </div>
+    <div class="A">p { font-size: 16px; }</div>
+    <h2>📌 B) نوع الخط – font-family</h2>
+    <div>💠 بالعربية الفصحى هناك خمس عائلات رئيسية للخطوط:</div>
+    <table>
+      <tr>
+        <th>العائلة</th>
+        <th>أمثلة</th>
+      </tr>
+
+      <tr>
+        <td>serif</td>
+        <td>Times New Roman</td>
+      </tr>
+
+      <tr>
+        <td>sans-serif</td>
+        <td>Arial, Helvetica</td>
+      </tr>
+
+      <tr>
+        <td>cursive</td>
+        <td>خطوط اليد</td>
+      </tr>
+
+      <tr>
+        <td>monospace</td>
+        <td>Consolas, Courier</td>
+      </tr>
+
+      <tr>
+        <td>fantasy</td>
+        <td>خطوط زخرفية</td>
+      </tr>
+    </table>
+    <div>يُفضّل استعمال عدة خطوط احتياطية:</div>
+    <div class="A">
+      p { font-family: 'Helvetica Neue', Helvetica, sans-serif; }
+    </div>
+    <h3>📌 C) استيراد خط خارجي – @font-face</h3>
+    <div>
+      💠 بالعربية الفصحى تسمح قاعدة @font-face باستيراد خط من ملف .ttf أو .otf:
+    </div>
+    <div class="A">
+      @font-face { font-family: 'newFont'; src: url('PARCHM.ttf'); } p {
+      font-family: 'newFont'; }
+    </div>
+    <h2>🔵 5) السيلكتورات البسيطة (Simple Selectors)</h2>
+    <h3>📌 A) سيلكتور النوع – Type Selector</h3>
+    <div class="A">
+      div { background-color: yellow; } يستهدف جميع عناصر div.
+    </div>
+    <h3>📌 B) سيلكتور الصنف – Class Selector</h3>
+    <div class="A">.impaire { background: rgba(255,255,0,0.2); }</div>
+    <h3>📌 C) سيلكتور المعرف – ID Selector</h3>
+    <div class="A">#sel { background: rgba(255,255,0,0.2); }</div>
+    <h2>🔵 6) السيلكتورات المعقدة</h2>
+    <h3>📌 B) سيلكتور السمة [ ]</h3>
+    <div class="A">
+      /* Les éléments a avec un attribut title */ a[title] { color : purple; }
+      /* Les éléments a avec un href qui correspond à "https ://example.org" */
+      a[href="https ://example.org"] { color : green; } /* Les éléments a dont
+      href contient "example" */ a[href*="example"] { font-size : 2em; } /* Les
+      éléments a dont href finit par ".org" */ a[href$=".org"] { font-style :
+      italic; } /* Les éléments a dont l'attribut class contient le mot logo */
+      /* comportement identique à a.logo */ a[class~="logo"] {   padding : 2px;
+      }
+    </div>
+    <h3>📌 C) المجاور المباشر +</h3>
+    <div class="A">li:first-of-type + li { color: red; }</div>
+    <h3>📌 D) الجيران العامون ~</h3>
+    <div class="A">p ~ span {   color : red; }</div>
+    <h3>📌 E) الأبناء المباشرون ></h3>
+    <div class="A">div > span { background: blue; }</div>
+    <h3>📌 F) الوارث / السلف " "</h3>
+    <div class="A">li li { list-style-type: circle; }</div>
+    <h2>🔵 7) الـ Pseudo-classes</h2>
+    <h3>✔ :visited</h3>
+    <div class="A">a:visited { color: #00ff00; }</div>
+    <h3>✔ :hover</h3>
+    <div class="A">a:hover { background-color: gold; }</div>
+    <h3>✔ :focus</h3>
+    <div class="A">input:focus { border: 1px solid red; }</div>
+    <h3>✔ :invalid</h3>
+    <div class="A">input:invalid { border: 2px solid red; }</div>
+    <h1 id="final" style="border: 10px solid red">
+      🎉 انتهى الشرح الأعمق والأقوى لـ Chapitre 1
+    </h1>
+  </body>
+</html>
